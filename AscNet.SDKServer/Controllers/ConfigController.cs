@@ -1,4 +1,5 @@
 using AscNet.Common.Util;
+using AscNet.GameServer.Game;
 using AscNet.SDKServer.Models;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
@@ -123,10 +124,38 @@ namespace AscNet.SDKServer.Controllers
 
         private static string HandleScrollPicNoticeRequest(HttpContext ctx)
         {
-            if (TryReadNoticeFixture(ctx, "ScrollPicNotice.json", out string fixtureJson))
+            if (!TryReadNoticeFixture(ctx, "ScrollPicNotice.json", out string fixtureJson))
+                return Serialize(null);
+            if (!fixtureJson.Contains("\"AscNetTimeId\"", StringComparison.Ordinal))
                 return fixtureJson;
 
-            return Serialize(null);
+            JObject notice = JObject.Parse(fixtureJson);
+            if (notice["Content"] is not JArray entries)
+                return fixtureJson;
+
+            bool englishClient = GetRouteValue(ctx, "package") == "com.kurogame.punishing.grayraven.en";
+            DateTimeOffset now = DateTimeOffset.UtcNow;
+            foreach (JObject entry in entries.OfType<JObject>().ToArray())
+            {
+                if (entry.Value<long?>("AscNetTimeId") is not long timeId)
+                    continue;
+
+                // Locally scheduled shortcuts use the same display window as NotifyLogin.
+                entry.Remove("AscNetTimeId");
+                if (!englishClient || !ActivityScheduleService.TryGet(timeId, out ActivityScheduleEntry schedule)
+                    || !schedule.IsOpen(now))
+                {
+                    entry.Remove();
+                    continue;
+                }
+
+                (long start, long end) = ActivityScheduleService.ClientWindow(schedule.StartTime, schedule.EndTime, now);
+                entry["BeginTime"] = start;
+                entry["EndTime"] = end;
+                notice["ModifyTime"] = Math.Max(notice.Value<long>("ModifyTime"), start);
+            }
+
+            return notice.ToString(Formatting.None);
         }
 
         private static string HandleGameNoticeRequest(HttpContext ctx)

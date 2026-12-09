@@ -5,6 +5,7 @@ fn owned_path(path: &str) -> bool {
         .and_then(|path| path.rsplit('/').next());
     path.starts_with("client/config/")
         || path.starts_with("client/notice/html/")
+        || path == "client/notice/pic/ascnet-fleeting-memories-original.png"
         || matches!(
             notice,
             Some(

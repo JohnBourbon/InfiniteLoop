@@ -31,3 +31,17 @@ Legacy lifetime counters remain intact for activity progress. A new persisted
 round stores misses, sampled limit and calibration independently. Migration
 preserves the legacy partial cycle; historical early S resets cannot be fully
 reconstructed from the old bounded history.
+
+## Archived collabs on the banner-test branch
+
+The Collab tab adds DMC character draws 5608 and 5609, weapon draws 368 and
+369, and Netherworld Arm draws 7049 and 7050. NieR uses the rerun character
+draws 5505–5507 and weapon draws 5605–5607. The original draw IDs retain their
+client probability tables. DrawServerRule follows the corresponding client
+DrawGroupRule. Collab ticket IDs come from Item.tsv and the existing shop
+exchanges. DMC characters use 175 tickets per draw; DMC weapons and CUBs and
+NieR characters and weapons use 250. The no-end-date schedule and placement
+under Collab are local test policy. The original DMC duplicate bonuses and
+NieR rebates are outside this rerun. The 4.9 DrawScene table lacks rows for
+the NieR draws in this test catalog, so their in-game presentation is unverified.
+No NieR CUB draw was identified. Fate variants still require a threshold law.

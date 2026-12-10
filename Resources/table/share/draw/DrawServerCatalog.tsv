@@ -1,4 +1,4 @@
-Id	GroupId	Category	TargetId	StartTime	EndTime	MaxBottomTimes	Tag	Type	Priority	Order	Source
+Id	GroupId	Category	TargetId	StartTime	EndTime	MaxBottomTimes	Tag	Type	Priority	Order	Source	UseItemId	UseItemCount
 1509	11	Themed	1071005	1787115600	1790204400	60	2	2	21000	4002	
 2503	15	Fate	1071005	1787115600	1790204400	100	2	2	20000	4001	
 382	4	Weapon	2676001	1787115600	1790204400	30	1	0	500	1	
@@ -15,3 +15,15 @@ Id	GroupId	Category	TargetId	StartTime	EndTime	MaxBottomTimes	Tag	Type	Priority	
 2520	15	Fate	1431003	1793833200	0	100	2	2	20000	4001	local-policy:missing-calendar:unbounded-calendar:4.9:user-approved; StartTime = 4.8 official EndTime (4.9 patch start); client DrawAimProbability/DrawPreview/DrawCombinations row Id=2520
 384	4	Weapon	2706001	1793833200	0	30	1	0	500	1	local-policy:missing-calendar:unbounded-calendar:4.9:user-approved; StartTime = 4.8 official EndTime (4.9 patch start); client DrawAimProbability/DrawPreview/DrawCombinations row Id=384
 7073	22	Cub	16440000	1793833200	0	20	7	8	8000	1	local-policy:missing-calendar:unbounded-calendar:4.9:user-approved; StartTime = 4.8 official EndTime (4.9 patch start); client DrawAimProbability/DrawPreview/DrawCombinations row Id=7073
+5608	31	Collab	1351003	0	0	60	5	2	21900	3998	local-policy:banner-test: DMC Vergil normal; DrawGroupRule 31; DrawScene and DrawPreview 5608	50014	175
+5609	29	Collab	1361003	0	0	60	5	2	21900	3999	local-policy:banner-test: DMC Dante normal; DrawGroupRule 29; DrawScene and DrawPreview 5609	50014	175
+368	33	CollabWeapon	2556001	0	0	30	5	0	505	4	local-policy:banner-test: DMC Yamato; DrawGroupRule 33; DrawScene and DrawPreview 368	50015	250
+369	33	CollabWeapon	2566001	0	0	30	5	0	505	4	local-policy:banner-test: DMC Devil Sword Dante; DrawGroupRule 33; DrawScene and DrawPreview 369	50015	250
+7049	34	Otherworld	16300000	0	0	20	5	8	8050	3	local-policy:banner-test: DMC Mirage Blades; DrawGroupRule 34; DrawScene and DrawPreview 7049	50016	250
+7050	34	Otherworld	16310000	0	0	20	5	8	8050	3	local-policy:banner-test: DMC Cavaliere; DrawGroupRule 34; DrawScene and DrawPreview 7050	50016	250
+5505	19	Collab	1191003	0	0	60	5	2	21800	3997	local-policy:banner-test: NieR 9S rerun; DrawGroupRule 19; DrawPreview 5505; 4.9 scene unverified	50010	250
+5506	19	Collab	1201003	0	0	60	5	2	21800	3997	local-policy:banner-test: NieR A2 rerun; DrawGroupRule 19; DrawPreview 5506; 4.9 scene unverified	50010	250
+5507	19	Collab	1181003	0	0	60	5	2	21800	3997	local-policy:banner-test: NieR 2B rerun; DrawGroupRule 19; DrawPreview 5507; 4.9 scene unverified	50010	250
+5605	21	CollabWeapon	2166001	0	0	30	5	0	504	3	local-policy:banner-test: NieR Cruel Oath rerun; DrawGroupRule 21; DrawPreview 5605; 4.9 scene unverified	50011	250
+5606	21	CollabWeapon	2156001	0	0	30	5	0	504	3	local-policy:banner-test: NieR Type-4O Lance rerun; DrawGroupRule 21; DrawPreview 5606; 4.9 scene unverified	50011	250
+5607	21	CollabWeapon	2126001	0	0	30	5	0	504	3	local-policy:banner-test: NieR Virtuous Contract rerun; DrawGroupRule 21; DrawPreview 5607; 4.9 scene unverified	50011	250

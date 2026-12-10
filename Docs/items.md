@@ -55,6 +55,11 @@ Guild contribution (38), Command Bureau EXP (40), Beacon Amplifier Points (46), 
 | 50020 | Target Weapon R&D Ticket | Earned stack of the same banner. |
 | 50005 | Event Construct R&D Ticket | Event construct banner. This exact ID. |
 | 50009 | CUB R&D Ticket | CUB banner. This exact ID. |
+| 50010 | Collab Construct R&D Ticket | NieR character draws on the banner-test branch. |
+| 50011 | Collab Weapon R&D Ticket | NieR weapon draws on the banner-test branch. |
+| 50014 | DMC Character R&D Ticket | Dante and Vergil draws on the banner-test branch. |
+| 50015 | DMC Weapon R&D Ticket | Yamato and Devil Sword Dante draws on the banner-test branch. |
+| 50016 | Netherworld Arm R&D Ticket | Mirage Blades and Cavaliere draws on the banner-test branch. |
 | 50017 | Date A Live Character R&D Ticket | Shares a balance with 50021. 50021 is spent first. |
 | 50021 | Date A Live Character R&D Ticket | Earned stack of the same banner. |
 | 50018 | Date A Live Weapon R&D Ticket | Shares a balance with 50022. 50022 is spent first. |

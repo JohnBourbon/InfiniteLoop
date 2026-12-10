@@ -4894,6 +4894,10 @@ internal static partial class DrawManager
             "Otherworld" => 50019,
             _ => draw.UseItemId,
         };
+        if (row.UseItemId is > 0)
+            draw.UseItemId = row.UseItemId.Value;
+        if (row.UseItemCount is > 0)
+            draw.UseItemCount = row.UseItemCount.Value;
         draw.Id = row.Id;
         draw.GroupId = row.GroupId;
         draw.ResourceIds = new() { [1] = row.TargetId };

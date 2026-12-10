@@ -5085,8 +5085,16 @@ internal static partial class DrawManager
     private static readonly Dictionary<int, DrawInfo> DrawsById = DrawTemplates.ToDictionary(x => x.Id);
     private static readonly Dictionary<int, List<DrawInfo>> DrawsByGroup = DrawTemplates.GroupBy(x => x.GroupId).ToDictionary(x => x.Key, x => x.OrderBy(y => y.Id).ToList());
 
+    // Local policy for the banner-test branch. Keep the original draw and pity groups.
+    private static readonly HashSet<int> ReopenedDrawIds = TableReaderV2.Parse<DrawServerReopenTable>()
+        .Select(row => row.Id).ToHashSet();
+
     static DrawManager()
     {
+        foreach (DrawInfo draw in DrawTemplates)
+            if (ReopenedDrawIds.Contains(draw.Id))
+                draw.EndTime = 0;
+
         foreach (DrawGroupInfo group in GroupTemplates)
         {
             group.BottomTimes = 0;
@@ -5095,7 +5103,13 @@ internal static partial class DrawManager
             {
                 List<DrawInfo> draws = DrawsByGroup[group.Id];
                 group.StartTime = draws.Min(draw => draw.StartTime);
-                group.EndTime = draws.Max(draw => draw.EndTime);
+                group.EndTime = draws.Any(draw => draw.EndTime == 0) ? 0 : draws.Max(draw => draw.EndTime);
+            }
+            if (DrawsByGroup.TryGetValue(group.Id, out List<DrawInfo>? groupDraws)
+                && groupDraws.Any(draw => ReopenedDrawIds.Contains(draw.Id)))
+            {
+                group.EndTime = 0;
+                group.BannerEndTime = 0;
             }
         }
 
@@ -5121,15 +5135,7 @@ internal static partial class DrawManager
         {
             DrawGroupInfo value = Clone(group);
             List<DrawInfo> activeDraws = DrawsByGroup[group.Id].Where(IsActive).ToList();
-            if (group.Id is 12 or 13)
-            {
-                value.BannerBeginTime = activeDraws.Min(x => x.StartTime);
-                value.BannerEndTime = activeDraws.Max(x => x.EndTime);
-                value.StartTime = value.BannerBeginTime;
-                value.EndTime = value.BannerEndTime;
-                value.OptionalDrawIdList = activeDraws.Select(x => x.Id).ToList();
-            }
-            else if (DrawServerCatalog.Any(row => row.GroupId == group.Id && row.GroupId is not (4 or 22)))
+            if (group.Id is 12 or 13 || DrawServerCatalog.Any(row => row.GroupId == group.Id && row.GroupId is not (4 or 22)))
             {
                 value.BannerBeginTime = activeDraws.Min(x => x.StartTime);
                 value.BannerEndTime = activeDraws.Any(x => x.EndTime == 0) ? 0 : activeDraws.Max(x => x.EndTime);
@@ -5318,7 +5324,8 @@ internal static partial class DrawManager
     {
         EnsureState(player);
         Dictionary<int, int> defaults = group.UseDrawIdDict
-            .Where(x => DrawsById.TryGetValue(x.Value, out DrawInfo? draw) && IsActive(draw))
+            .Where(x => DrawsById.TryGetValue(x.Value, out DrawInfo? draw) && IsActive(draw)
+                && !ReopenedDrawIds.Contains(draw.Id))
             .ToDictionary();
         if (player.DrawState.SelectedDrawByGroup.TryGetValue(group.Id, out PlayerDrawSelectionState? selections))
         {
@@ -5327,7 +5334,11 @@ internal static partial class DrawManager
                     defaults[slot] = drawId;
         }
         if (defaults.Count == 0)
-            defaults[0] = DrawsByGroup[group.Id].First(IsActive).Id;
+        {
+            List<DrawInfo> draws = DrawsByGroup[group.Id];
+            DrawInfo? preferred = draws.FirstOrDefault(draw => !ReopenedDrawIds.Contains(draw.Id) && IsActive(draw));
+            defaults[0] = (preferred ?? draws.Where(IsActive).OrderByDescending(draw => draw.StartTime).First()).Id;
+        }
         return defaults;
     }
 

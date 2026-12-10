@@ -4895,9 +4895,9 @@ internal static partial class DrawManager
             _ => draw.UseItemId,
         };
         if (row.UseItemId is > 0)
-            draw.UseItemId = row.UseItemId.Value;
+            draw.UseItemId = row.UseItemId;
         if (row.UseItemCount is > 0)
-            draw.UseItemCount = row.UseItemCount.Value;
+            draw.UseItemCount = row.UseItemCount;
         draw.Id = row.Id;
         draw.GroupId = row.GroupId;
         draw.ResourceIds = new() { [1] = row.TargetId };
